@@ -1,0 +1,291 @@
+{
+  "schemaVersion": "4.0.0",
+  "version": "6.2.0",
+  "manifestRevision": "e2f02f08850d",
+  "gitCommit": "37033690f85e4a240b6bd14dcc09aca5872d93fa",
+  "gitDirty": false,
+  "generatedAt": "2026-12-29T08:54:07Z",
+  "distBuilt": true,
+  "totalBytes": 126992041,
+  "precacheBytes": 73401617,
+  "files": [
+    {
+      "path": "public/sonobody_phone_probe.html",
+      "category": "companion",
+      "precache": true,
+      "optional": false,
+      "sha256": "780554807943fd48e9a60d0116e89cd40a3fc24bb7f3cdba03953832f11bfa0f",
+      "size": 377949,
+      "url": "./sonobody_phone_probe.html"
+    },
+    {
+      "path": "dist/index.html",
+      "category": "core",
+      "precache": true,
+      "optional": false,
+      "sha256": "c7414f7212a1668d769b2504e925015ab15abc426175f39928909254b15a8a78",
+      "size": 13931,
+      "url": "./index.html"
+    },
+    {
+      "path": "public/models/neurovascular_curves_v5.json",
+      "category": "curves",
+      "precache": true,
+      "optional": false,
+      "sha256": "19ec26ab9b1a4fd9ae764c92736deac7a9c8b7273d8250a60687ac0f161285ca",
+      "size": 4807368,
+      "url": "./models/neurovascular_curves_v5.json"
+    },
+    {
+      "path": "dist/assets/index-B4_v_BxR.css",
+      "category": "dist_asset",
+      "precache": true,
+      "optional": false,
+      "sha256": "1ffd0edef791d4315ac9ed679ffc564aa22f7f61c844b0f0ddb1f2ba6cb23739",
+      "size": 31656,
+      "url": "./assets/index-B4_v_BxR.css"
+    },
+    {
+      "path": "dist/assets/index-BgEtzxVj.js",
+      "category": "dist_asset",
+      "precache": true,
+      "optional": false,
+      "sha256": "ca668f28b53df31a25852e16315eb35ec5c339f34db0581300dc7d38f8421dd0",
+      "size": 2017688,
+      "url": "./assets/index-BgEtzxVj.js"
+    },
+    {
+      "path": "dist/assets/vision_bundle-CnWbrpHF.js",
+      "category": "dist_asset",
+      "precache": true,
+      "optional": false,
+      "sha256": "3da0b1257b598296f321c73ccbe248d8648759c4871904a154366566becf0b74",
+      "size": 153922,
+      "url": "./assets/vision_bundle-CnWbrpHF.js"
+    },
+    {
+      "path": "public/models/anatomical_graph_v4.json",
+      "category": "graph",
+      "precache": false,
+      "optional": false,
+      "sha256": "a744c8bf26df6b68678a3dce09ee1047e11366bcb1fc2335c70484f7fb7b3fee",
+      "size": 1926378,
+      "url": "./models/anatomical_graph_v4.json"
+    },
+    {
+      "path": "public/models/body_shell_manifest.json",
+      "category": "manifest",
+      "precache": true,
+      "optional": false,
+      "sha256": "681cfd8fdc3ea7762e31826775bf27c4cb1cc804f67aecc4f8e558a5748fa758",
+      "size": 3905,
+      "url": "./models/body_shell_manifest.json"
+    },
+    {
+      "path": "public/models/head_face_v1_manifest.json",
+      "category": "manifest",
+      "precache": true,
+      "optional": false,
+      "sha256": "407cb12e37d80050e31455b2a379f35d18b8e913c541f1762aca2e636e469c0c",
+      "size": 180691,
+      "url": "./models/head_face_v1_manifest.json"
+    },
+    {
+      "path": "public/models/hip_v2_manifest.json",
+      "category": "manifest",
+      "precache": true,
+      "optional": false,
+      "sha256": "9c913b0db7f624df9a86d2dea13dde73939d28df001c6a8bc93b908e475d02c6",
+      "size": 116170,
+      "url": "./models/hip_v2_manifest.json"
+    },
+    {
+      "path": "public/models/lower_limb_v1_manifest.json",
+      "category": "manifest",
+      "precache": true,
+      "optional": false,
+      "sha256": "4b38789a0859fcce30accd58fcde38eb247f92e07b8f8e74feb0890bdcc28cc9",
+      "size": 129516,
+      "url": "./models/lower_limb_v1_manifest.json"
+    },
+    {
+      "path": "public/models/neck_bp_v1_manifest.json",
+      "category": "manifest",
+      "precache": true,
+      "optional": false,
+      "sha256": "d53715fb2206fad7b1f8a3280b3c62fec3efaad901361965706bb4843d2712eb",
+      "size": 186611,
+      "url": "./models/neck_bp_v1_manifest.json"
+    },
+    {
+      "path": "public/models/spine_pain_v1_manifest.json",
+      "category": "manifest",
+      "precache": true,
+      "optional": false,
+      "sha256": "d26e402706c87671579a2e05d3a6ce02a0f9cdc0a5732d92deb45e80b696bde4",
+      "size": 64805,
+      "url": "./models/spine_pain_v1_manifest.json"
+    },
+    {
+      "path": "public/models/thorax_abd_v1_manifest.json",
+      "category": "manifest",
+      "precache": true,
+      "optional": false,
+      "sha256": "7bd335b94a325c27ce07eca5e401835646530036ca24ce51e9b3de1742703ae8",
+      "size": 145477,
+      "url": "./models/thorax_abd_v1_manifest.json"
+    },
+    {
+      "path": "public/models/upper_limb_v1_manifest.json",
+      "category": "manifest",
+      "precache": true,
+      "optional": false,
+      "sha256": "64196fb9f855616af6da4b07decc52062e1d48a5ede3273a9946162084c8785d",
+      "size": 115448,
+      "url": "./models/upper_limb_v1_manifest.json"
+    },
+    {
+      "path": "src/education/presets_manifest.json",
+      "category": "manifest",
+      "precache": false,
+      "optional": false,
+      "sha256": "9424375cfae1dfbfde9803e62e592aeb45a8f42a1f3e0948f247b32f041d8283",
+      "size": 141109
+    },
+    {
+      "path": "public/mediapipe/face_landmarker.task",
+      "category": "mediapipe",
+      "precache": false,
+      "optional": true,
+      "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+      "size": 3758596,
+      "url": "./mediapipe/face_landmarker.task"
+    },
+    {
+      "path": "public/mediapipe/hand_landmarker.task",
+      "category": "mediapipe",
+      "precache": false,
+      "optional": true,
+      "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "size": 7819105,
+      "url": "./mediapipe/hand_landmarker.task"
+    },
+    {
+      "path": "public/mediapipe/pose_landmarker_full.task",
+      "category": "mediapipe",
+      "precache": false,
+      "optional": true,
+      "sha256": "5134a3aad27a58b93da0088d431f366da362b44e3ccfbe3462b3827a839011b1",
+      "size": 9398198,
+      "url": "./mediapipe/pose_landmarker_full.task"
+    },
+    {
+      "path": "public/mediapipe/vision_wasm_internal.js",
+      "category": "mediapipe",
+      "precache": false,
+      "optional": true,
+      "sha256": "63ccda62678e13d5070d638e067406717c299a6e72936979d7c6efc4ae9c272d",
+      "size": 336957,
+      "url": "./mediapipe/vision_wasm_internal.js"
+    },
+    {
+      "path": "public/mediapipe/vision_wasm_internal.wasm",
+      "category": "mediapipe",
+      "precache": false,
+      "optional": true,
+      "sha256": "c17c385bfc0000852dacf350f92c19a0e4bc353c2e17d96a866259bc9f68fe8e",
+      "size": 14936533,
+      "url": "./mediapipe/vision_wasm_internal.wasm"
+    },
+    {
+      "path": "public/mediapipe/vision_wasm_module_internal.js",
+      "category": "mediapipe",
+      "precache": false,
+      "optional": true,
+      "sha256": "60f92fa181c2f69b390936f1ecc8951279ecfb77758fe523be4963b600b11bb7",
+      "size": 336995,
+      "url": "./mediapipe/vision_wasm_module_internal.js"
+    },
+    {
+      "path": "public/mediapipe/vision_wasm_module_internal.wasm",
+      "category": "mediapipe",
+      "precache": false,
+      "optional": true,
+      "sha256": "d3c2e60a107080fe70d88992e7e688f26c4c549d7114ade2a72911957040a747",
+      "size": 14936553,
+      "url": "./mediapipe/vision_wasm_module_internal.wasm"
+    },
+    {
+      "path": "public/models/body_shell.glb",
+      "category": "model",
+      "precache": true,
+      "optional": false,
+      "sha256": "b78ce4c7f1adfd9136b2e71f780d82ab984198f2cfc5577c741d2cbfbbae5471",
+      "size": 971060,
+      "url": "./models/body_shell.glb"
+    },
+    {
+      "path": "public/models/head_face_v1.glb",
+      "category": "model",
+      "precache": true,
+      "optional": false,
+      "sha256": "1a038db069b9387373703950ca105c775d67c8e52e6681d79f8c3b5b37667b1b",
+      "size": 11225652,
+      "url": "./models/head_face_v1.glb"
+    },
+    {
+      "path": "public/models/hip_v2.glb",
+      "category": "model",
+      "precache": true,
+      "optional": false,
+      "sha256": "6cd0041defad797e9aad21b815352ef820e5d0ff285d4b1cb68fff57060e757a",
+      "size": 8185712,
+      "url": "./models/hip_v2.glb"
+    },
+    {
+      "path": "public/models/lower_limb_v1.glb",
+      "category": "model",
+      "precache": true,
+      "optional": false,
+      "sha256": "2a7e31c61999cb65db9908e108423fc54b544df08da038afc3bd57148cb865d4",
+      "size": 9141840,
+      "url": "./models/lower_limb_v1.glb"
+    },
+    {
+      "path": "public/models/neck_bp_v1.glb",
+      "category": "model",
+      "precache": true,
+      "optional": false,
+      "sha256": "04d12579bd60eb590780d094cdc1964ea8c700ef27e2baccb5db8435bc26a2ae",
+      "size": 11908516,
+      "url": "./models/neck_bp_v1.glb"
+    },
+    {
+      "path": "public/models/spine_pain_v1.glb",
+      "category": "model",
+      "precache": true,
+      "optional": false,
+      "sha256": "aee62087089c6977726280a830204b8de2306dbd23e32e8ea080d6be30242af6",
+      "size": 5036948,
+      "url": "./models/spine_pain_v1.glb"
+    },
+    {
+      "path": "public/models/thorax_abd_v1.glb",
+      "category": "model",
+      "precache": true,
+      "optional": false,
+      "sha256": "8d7997ab9411ed6d23f11c0294daf47f695f7ae153efa455f965cea91e366f0f",
+      "size": 11941316,
+      "url": "./models/thorax_abd_v1.glb"
+    },
+    {
+      "path": "public/models/upper_limb_v1.glb",
+      "category": "model",
+      "precache": true,
+      "optional": false,
+      "sha256": "11f1f2d0c0b9966889dc8712513f455eca4f10676a787d60d4b38531bbc649e4",
+      "size": 6645436,
+      "url": "./models/upper_limb_v1.glb"
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="data:," />
+  <title>SonoBody Physics Lab v6.2.0 — whole-body regional sonoanatomy simulator</title>
+  <script type="module" crossorigin src="./assets/index-BgEtzxVj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B4_v_BxR.css">
+</head>
+<body>
+  <canvas id="gl"></canvas>
+  <header id="top">
+    <div class="brand">
+      <b>SonoBody</b>
+      <a id="verBadge" class="ver-badge" href="https://github.com/sgeoffreycctang/sonobody-physics" target="_blank" rel="noopener" title="SonoBody Physics Lab (v6.2.0) — Acoustic Physics Engine Lab">v6.2.0</a>
+      <span class="brand-sub">physics lab</span>
+    </div>
+    <button id="sideBtn" type="button" class="chip side-btn" title="Switch probe side (Right / Left) over shared asymmetric anatomy">⇄ Right Side</button>
+    <div id="topNavStrip" class="top-nav-strip">
+      <nav id="regionTabs" class="seg region-tabs" title="Switch body region pod or view whole body"></nav>
+      <nav id="presets"></nav>
+    </div>
+    <div class="top-right">
+      <span id="offlineBadge" class="offline-badge" title="Service Worker Asset Manifest verification &amp; offline status">⏳ Verifying…</span>
+      <button id="toggleOverlaysBtn" type="button" class="chip ui-toggle-btn" aria-pressed="false" title="Hide or show viewport toggles and layer pills">👁 Toggles</button>
+      <button id="controlsBtn" type="button" class="chip controls-btn" title="Show or hide Transducer, Physics &amp; Needle Controls">🎛 Controls</button>
+      <button id="phoneBtn" class="chip phone-btn" title="Webcam Body-Scan &amp; Smartphone Probe (WebXR 6-DoF VIO)">📷 Webcam</button>
+      <button id="dlHtml" class="chip dl-btn" title="Save complete whole-body offline HTML bundle (sonobody.html)">⬇ Save HTML</button>
+    </div>
+  </header>
+  <main id="layout">
+    <section id="view3d" class="panel">
+      <div class="panel-tools">
+        <div id="viewMode" class="seg" title="Switch 3D pointer interaction [P]"></div>
+        <div id="visualStyle" class="seg" title="3D anatomical visual style: Atlas | Dissection | Clinical"></div>
+        <label class="tool-pill" title="Slice away half the 3D anatomy along the ultrasound scan plane"><input type="checkbox" id="cut" /> ✂ Cross-Section Cut</label>
+        <label class="tool-pill on" title="Show live ultrasound slice embedded inside the 3D model"><input type="checkbox" id="showPlane" checked /> 🖼 Image in 3D</label>
+        <button id="resetCam" title="Reset camera">⟲ View</button>
+      </div>
+      <div id="probeHint" class="probe-hint">Drag probe on body · Right-drag or wheel on probe to rotate · [P] Move Probe mode</div>
+      <div id="structIdOverlay3d" class="struct-id-overlay" hidden>
+        <div id="structIdBeacon3d" class="struct-id-beacon" aria-hidden="true"></div>
+        <div id="structIdCard3d" class="struct-id-card" role="status" aria-live="polite">
+          <span id="structIdDot3d" class="struct-id-dot"></span>
+          <div class="struct-id-meta">
+            <b id="structIdTitle3d"></b>
+            <small id="structIdSub3d"></small>
+          </div>
+          <button id="structIdClearBtn" type="button" class="struct-id-clear" title="Clear structure highlight (Esc)" aria-label="Clear structure highlight">✕</button>
+        </div>
+      </div>
+      <div id="layers" class="layers"></div>
+    </section>
+    <section id="viewUS" class="panel">
+      <div class="panel-tools us-tools">
+        <div id="modes" class="seg"></div>
+        <div class="us-tool-right">
+          <span id="contactStatusPill" class="status-pill ok" title="Transducer coupling &amp; tracking state">FULL CONTACT</span>
+          <label><input type="checkbox" id="labels" checked /> Labels</label>
+          <label><input type="checkbox" id="contourToggle" /> Contours</label>
+          <label><input type="checkbox" id="cleanImgToggle" /> Clean</label>
+          <button id="examModeBtn" type="button" class="chip" title="Hide labels/contours and test structure identification">🎓 Exam</button>
+        </div>
+      </div>
+      <div id="usPhysicsBar" class="us-physics-bar" role="toolbar" aria-label="Ultrasound physics engine">
+        <div class="seg">
+          <button type="button" data-phys-mode="iq" title="Coherent Complex-IQ multi-scatterer wave engine">IQ Physics</button>
+          <button type="button" data-phys-mode="hybrid" title="Hybrid Physical Fresnel/Snell + tissue field priors">Hybrid</button>
+          <button type="button" data-phys-mode="v5" title="SonoBody v5.x reference acoustics">v5</button>
+        </div>
+        <button id="usPhysicsSplitBtn" type="button" class="chip" aria-pressed="false" title="Shared-slicer side-by-side physics split compare">Split</button>
+        <select id="usPhysicsRightSel" class="us-phys-right-sel" hidden aria-label="Right compare physics engine">
+          <option value="v5">vs v5</option>
+          <option value="hybrid">vs Hybrid</option>
+          <option value="iq">vs IQ</option>
+          <option value="v4">vs v4</option>
+        </select>
+        <span id="usPhysicsStats" class="us-phys-stats" title="Render FPS &amp; live ROI speckle SNR">-- fps</span>
+      </div>
+      <div id="usPhysicsCurtain" class="us-phys-curtain" hidden>
+        <div id="usPhysicsCurtainGrip" class="us-phys-curtain-grip" title="Drag to compare left/right physics engines"><div class="us-phys-curtain-handle">⋮</div></div>
+        <span id="usPhysicsLeftTag" class="phys-pane-tag left"></span>
+        <span id="usPhysicsRightTag" class="phys-pane-tag right"></span>
+      </div>
+      <canvas id="hud"></canvas>
+      <div id="usHoverTip" class="us-hover-tip" hidden></div>
+      <div id="sweepBar" class="sweep-bar">
+        <button id="sweepPlay" title="Play guided scan sweep">▶</button>
+        <button id="bpSweepToggle" type="button" class="chip" hidden title="Toggle continuous Interscalene → Axillary Plexus sweep">BP Sweep</button>
+        <input id="sweepScrub" type="range" min="0" max="1" step="0.001" value="1" />
+        <span id="sweepNote"></span>
+      </div>
+    </section>
+  </main>
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <button id="restoreOverlaysFab" type="button" class="chip restore-overlays-fab" hidden title="Show viewport toggles">👁 Toggles</button>
+  <aside id="controls">
+    <div class="controls-head">
+      <div id="sideTabs" class="seg side-tabs">
+        <button id="tabControlsBtn" type="button" class="on" data-tab="controls">🎛 Controls</button>
+        <button id="tabPhoneBtn" type="button" data-tab="phone">📱 Webcam &amp; Phone</button>
+      </div>
+      <button id="hideControlsBtn" type="button" class="pp-x hide-drawer-btn" title="Hide Webcam &amp; Controls panel">✕</button>
+    </div>
+    <div id="controlsPane">
+      <div id="posBanner" class="pos-banner">
+        <div class="pos-head"><b id="posTitle">Recommended Position</b><span id="posTag" class="pos-pill">Setup</span></div>
+        <p id="posBody"></p>
+        <div id="posCal" class="pos-cal"></div>
+      </div>
+      <div id="eduNoticeBanner" class="edu-notice" role="note">
+        <div class="edu-notice-head"><b>⚠ Education Only · Synthetic Model</b><span id="modelValStatus" class="pos-pill">Clinical Validation Pending</span></div>
+        <p id="eduNoticeText">Phone is a 6-DoF tracked controller; images slice the 3D anatomical model (not a live scan of a volunteer or patient-specific guidance).</p>
+      </div>
+      <div id="examPanel" class="group exam-panel" hidden>
+        <div class="grp-head">
+          <h4>🎓 Exam Mode</h4>
+          <span id="examScoreOut" class="pos-pill">0 / 0</span>
+        </div>
+        <p id="examPromptText" class="exam-prompt">Click a structure on the ultrasound image to identify:</p>
+        <div class="exam-actions">
+          <button id="examRevealBtn" type="button" class="chip on">Reveal Answers</button>
+          <button id="examNextBtn" type="button" class="chip">Next Target</button>
+        </div>
+      </div>
+      <div class="group">
+        <h4>Transducer</h4>
+        <div id="probeKind" class="seg"></div>
+        <div id="oriBtns" class="seg ori-btns"></div>
+      </div>
+      <div class="group sliders" id="sliders"></div>
+      <details class="group v4-grp" id="physicsGrp">
+        <summary>Image Physics &amp; Quality</summary>
+        <div class="v4-row"><span>Tier</span><div id="qualityTier" class="seg"></div></div>
+        <div class="v4-row">
+          <span>Compound</span>
+          <select id="compoundSel">
+            <option value="high">High (5–7 angles)</option>
+            <option value="medium">Medium (3 angles)</option>
+            <option value="off">Off (1 angle)</option>
+          </select>
+        </div>
+        <div class="v4-row">
+          <span>Debug Field</span>
+          <select id="debugModeSel">
+            <option value="off">0 · Off (Normal B-mode)</option>
+            <option value="impedance">1 · Acoustic Impedance (Z)</option>
+            <option value="atten">2 · Two-Way Attenuation</option>
+            <option value="reflectivity">3 · Interface Specularity</option>
+            <option value="label">4 · Structure ID</option>
+            <option value="fibre">5 · Fibre Direction</option>
+            <option value="lamella">6 · Fascial Lamella</option>
+            <option value="normals">7 · Boundary Normals</option>
+            <option value="scatter">8 · Raw Complex Scatter</option>
+            <option value="envelope">9 · Pre-LUT Envelope</option>
+          </select>
+        </div>
+        <div class="sl"><span>Focus</span><input id="focusCm" type="range" min="0.8" max="9.0" step="0.1" value="2.2" /><output id="focusCmOut">2.2cm</output></div>
+        <div class="sl"><span>TGC Near</span><input id="tgcNear" type="range" min="-15" max="15" step="0.5" value="0" /><output id="tgcNearOut">0dB</output></div>
+        <div class="sl"><span>TGC Mid</span><input id="tgcMid" type="range" min="-15" max="15" step="0.5" value="0" /><output id="tgcMidOut">0dB</output></div>
+        <div class="sl"><span>TGC Far</span><input id="tgcFar" type="range" min="-15" max="15" step="0.5" value="0" /><output id="tgcFarOut">0dB</output></div>
+        <div class="sl"><span>SRI Smooth</span><input id="sriStrength" type="range" min="0" max="1" step="0.05" value="1.0" /><output id="sriStrengthOut">100%</output></div>
+        <div class="v4-row">
+          <span>Contours</span>
+          <select id="contourModeSel">
+            <option value="outline">Outline</option>
+            <option value="fill">Fill</option>
+            <option value="both">Both</option>
+          </select>
+          <input id="contourOpacity" type="range" min="0" max="1" step="0.05" value="0.55" style="width:74px" />
+        </div>
+        <label class="inline-chk" style="margin-top:4px"><input type="checkbox" id="deterministicSeedChk" /> Lock Static Seed (no temporal noise)</label>
+      </details>
+      <details class="group v4-grp" id="biomechGrp">
+        <summary>Biomechanics &amp; Physiology</summary>
+        <div class="sl"><span>Indent</span><input id="indentMm" type="range" min="-8" max="15" step="0.2" value="0" /><output id="indentMmOut">0.0mm</output></div>
+        <div class="v4-note">Geometric surface displacement only (mm; negative = lift-off; no N force sensor).</div>
+        <div class="v4-row" style="margin-top:6px;gap:5px">
+          <button id="physPauseBtn" type="button" class="chip">⏸ Pause Motion</button>
+          <button id="physSlowBtn" type="button" class="chip">0.25× Slow</button>
+          <button id="physResetBtn" type="button" class="chip">↺ Phase 0</button>
+        </div>
+        <div class="v4-row" style="margin-top:6px;flex-wrap:wrap;gap:8px">
+          <label class="inline-chk"><input type="checkbox" id="physResp" checked /> Respiration</label>
+          <label class="inline-chk"><input type="checkbox" id="physCardiac" checked /> Artery Pulse</label>
+          <label class="inline-chk"><input type="checkbox" id="physVein" checked /> Vein Collapse</label>
+        </div>
+      </details>
+      <details class="group v4-grp" id="variantGrp">
+        <summary>Variant &amp; Provenance</summary>
+        <div class="v4-row">
+          <span>Variant</span>
+          <select id="variantSel"></select>
+        </div>
+        <div id="modelProvenanceSummary" class="v4-note"></div>
+      </details>
+      <details class="group v4-grp" id="anatomyDisplayGrp">
+        <summary>Anatomy &amp; 3D Display</summary>
+        <div class="sl" style="grid-template-columns:120px 1fr 54px">
+          <span>Fine Branch Emphasis (3D Only)</span>
+          <input id="ui-branch-emphasis" type="range" min="0" max="1.5" step="0.05" value="0.35" />
+          <output id="branchEmphasisOut">+0.35mm</output>
+        </div>
+        <div class="v4-note">3D view only — physical B-mode radius stays true</div>
+      </details>
+      <div class="group needle-grp">
+        <div class="grp-head">
+          <h4>Block Needle</h4>
+          <label class="inline-chk"><input type="checkbox" id="needleOn" /> Show</label>
+        </div>
+        <div class="sl"><span>Advance</span><input id="needleAdv" type="range" min="15" max="100" step="1" value="95" /><output id="needleAdvOut">95%</output></div>
+        <div class="sl"><span>Injectate</span><input id="injMl" type="range" min="0" max="20" step="0.5" value="0" /><output id="injMlOut">0mL</output></div>
+      </div>
+      <div class="group caption"><h4 id="capTitle">Interscalene BP (ISB)</h4><p id="caption"></p></div>
+    </div>
+    <div id="phoneDrawer" class="phone-drawer" hidden></div>
+  </aside>
+  <div id="loading"><div class="spinner"></div><p id="loadMsg">Loading SonoBody anatomy…</p></div>
+</body>
+</html>
